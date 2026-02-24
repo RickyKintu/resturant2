@@ -1,4 +1,9 @@
-import { Booking, CreateBookingData } from "@/app/Types";
+import {
+  Booking,
+  CreateBookingData,
+  UpdateBookingData,
+  UpdateCustomerData,
+} from "@/app/Types";
 
 const API_BASE = "https://school-restaurant-api.azurewebsites.net";
 export const RESTAURANT_ID = process.env.NEXT_PUBLIC_RESTAURANT_ID ?? "";
@@ -118,17 +123,26 @@ export const BookingService = {
   /**
    * Update an existing booking
    */
-  updateBooking: async (
-    id: string,
-    data: Partial<CreateBookingData>
-  ): Promise<Booking> => {
+  updateBooking: async (id: string, data: UpdateBookingData): Promise<Booking> => {
     const res = await fetch(`${API_BASE}/booking/update/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
     if (!res.ok) throw new Error("Kunde inte uppdatera bokning");
-    return res.json();
+    return BookingService.getBookingById(id);
+  },
+
+  /**
+   * Update customer details for a booking/customer relation.
+   */
+  updateCustomer: async (id: string, data: UpdateCustomerData): Promise<void> => {
+    const res = await fetch(`${API_BASE}/customer/update/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (!res.ok) throw new Error("Kunde inte uppdatera kunduppgifter");
   },
 
   /**

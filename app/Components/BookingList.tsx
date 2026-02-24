@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Booking, CreateBookingData } from "@/app/Types";
+import { Booking, UpdateBookingData, UpdateCustomerData } from "@/app/Types";
 import { BookingService } from "@/app/Services/BookingService";
 import { LoadingSpinner } from "./LoadingSpinner";
 
@@ -79,17 +79,27 @@ export const BookingList = ({ bookings, onRefresh, loading }: BookingListProps) 
     setSaving(true);
     setActionError(null);
     try {
-      const updateData: Partial<CreateBookingData> = {
+      const updateData: UpdateBookingData = {
+        id: editingBooking._id,
+        restaurantId: editingBooking.restaurantId,
         date: editForm.date,
         time: editForm.time,
         numberOfGuests: editForm.numberOfGuests,
-        customer: {
-          name: editForm.name,
-          lastname: "-",
-          email: editForm.email,
-          phone: editForm.phone,
-        },
+        customerId: editingBooking.customerId ?? "",
       };
+      const customerUpdateData: UpdateCustomerData = {
+        id: editingBooking.customerId ?? "",
+        name: editForm.name,
+        lastname: editingBooking.customer?.lastname ?? "-",
+        email: editForm.email,
+        phone: editForm.phone,
+      };
+
+      if (!editingBooking.customerId) {
+        throw new Error("Kund-id saknas på bokningen");
+      }
+
+      await BookingService.updateCustomer(editingBooking.customerId, customerUpdateData);
       await BookingService.updateBooking(editingBooking._id, updateData);
       setEditingBooking(null);
       onRefresh();

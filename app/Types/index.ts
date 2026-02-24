@@ -28,6 +28,23 @@ export interface CreateBookingData {
   };
 }
 
+export interface UpdateBookingData {
+  id: string;
+  restaurantId: string;
+  date: string;
+  time: string;
+  numberOfGuests: number;
+  customerId: string;
+}
+
+export interface UpdateCustomerData {
+  id: string;
+  name: string;
+  lastname: string;
+  email: string;
+  phone: string;
+}
+
 export interface SearchFormData {
   date: string;
   numberOfGuests: number;
