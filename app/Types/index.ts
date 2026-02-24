@@ -4,9 +4,14 @@ export interface Booking {
   date: string;
   time: string; // "18:00" | "21:00"
   numberOfGuests: number;
-  name: string;
-  email: string;
-  phone: string;
+  customerId?: string;
+  customer?: {
+    _id?: string;
+    name: string;
+    lastname?: string;
+    email: string;
+    phone: string;
+  };
   createdAt?: string;
 }
 
@@ -15,9 +20,12 @@ export interface CreateBookingData {
   date: string;
   time: string;
   numberOfGuests: number;
-  name: string;
-  email: string;
-  phone: string;
+  customer: {
+    name: string;
+    lastname: string;
+    email: string;
+    phone: string;
+  };
 }
 
 export interface SearchFormData {

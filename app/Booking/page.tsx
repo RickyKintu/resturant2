@@ -96,9 +96,12 @@ export default function BookingPage() {
         date: state.searchData.date,
         time: state.selectedTime,
         numberOfGuests: state.searchData.numberOfGuests,
-        name: personalData.name,
-        email: personalData.email,
-        phone: personalData.phone,
+        customer: {
+          name: personalData.name,
+          lastname: "-",
+          email: personalData.email,
+          phone: personalData.phone,
+        },
       });
       dispatch({ type: "CONFIRM_BOOKING", payload: booking });
     } catch {
@@ -253,7 +256,7 @@ export default function BookingPage() {
                 Bokning bekräftad!
               </h2>
               <p className="mb-8" style={{ color: "var(--muted)" }}>
-                Tack {state.confirmedBooking.name}! Vi ser fram emot att välkomna dig.
+                Tack {state.confirmedBooking.customer?.name ?? "!"} Vi ser fram emot att välkomna dig.
               </p>
 
               {/* Booking details */}
@@ -286,15 +289,15 @@ export default function BookingPage() {
                     },
                     {
                       label: "Namn",
-                      value: state.confirmedBooking.name,
+                      value: state.confirmedBooking.customer?.name ?? "-",
                     },
                     {
                       label: "E-post",
-                      value: state.confirmedBooking.email,
+                      value: state.confirmedBooking.customer?.email ?? "-",
                     },
                     {
                       label: "Telefon",
-                      value: state.confirmedBooking.phone,
+                      value: state.confirmedBooking.customer?.phone ?? "-",
                     },
                     {
                       label: "Boknings-ID",
@@ -334,7 +337,7 @@ export default function BookingPage() {
                 <p style={{ color: "var(--muted)" }}>
                   📧 En bekräftelse skickas till{" "}
                   <strong style={{ color: "var(--foreground)" }}>
-                    {state.confirmedBooking.email}
+                    {state.confirmedBooking.customer?.email ?? "-"}
                   </strong>
                   . Vill du avboka eller ändra, kontakta oss på{" "}
                   <a

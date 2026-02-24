@@ -52,9 +52,9 @@ export const BookingList = ({ bookings, onRefresh, loading }: BookingListProps) 
       date: booking.date,
       time: booking.time,
       numberOfGuests: booking.numberOfGuests,
-      name: booking.name,
-      email: booking.email,
-      phone: booking.phone,
+      name: booking.customer?.name ?? "",
+      email: booking.customer?.email ?? "",
+      phone: booking.customer?.phone ?? "",
     });
     setEditErrors({});
     setActionError(null);
@@ -83,9 +83,12 @@ export const BookingList = ({ bookings, onRefresh, loading }: BookingListProps) 
         date: editForm.date,
         time: editForm.time,
         numberOfGuests: editForm.numberOfGuests,
-        name: editForm.name,
-        email: editForm.email,
-        phone: editForm.phone,
+        customer: {
+          name: editForm.name,
+          lastname: "-",
+          email: editForm.email,
+          phone: editForm.phone,
+        },
       };
       await BookingService.updateBooking(editingBooking._id, updateData);
       setEditingBooking(null);
@@ -227,9 +230,9 @@ export const BookingList = ({ bookings, onRefresh, loading }: BookingListProps) 
                       </span>
                     </td>
                     <td>{booking.numberOfGuests}</td>
-                    <td className="font-medium">{booking.name}</td>
-                    <td style={{ color: "var(--muted)" }}>{booking.email}</td>
-                    <td style={{ color: "var(--muted)" }}>{booking.phone}</td>
+                    <td className="font-medium">{booking.customer?.name ?? "-"}</td>
+                    <td style={{ color: "var(--muted)" }}>{booking.customer?.email ?? "-"}</td>
+                    <td style={{ color: "var(--muted)" }}>{booking.customer?.phone ?? "-"}</td>
                     <td>
                       <div className="flex gap-2">
                         <button
@@ -271,9 +274,9 @@ export const BookingList = ({ bookings, onRefresh, loading }: BookingListProps) 
                     </span>
                   </div>
                 </div>
-                <p className="text-sm font-medium">{booking.name}</p>
-                <p className="text-sm" style={{ color: "var(--muted)" }}>{booking.email}</p>
-                <p className="text-sm" style={{ color: "var(--muted)" }}>{booking.phone}</p>
+                <p className="text-sm font-medium">{booking.customer?.name ?? "-"}</p>
+                <p className="text-sm" style={{ color: "var(--muted)" }}>{booking.customer?.email ?? "-"}</p>
+                <p className="text-sm" style={{ color: "var(--muted)" }}>{booking.customer?.phone ?? "-"}</p>
                 <div className="flex gap-2 mt-3">
                   <button onClick={() => openEdit(booking)} className="btn-ghost flex-1 text-sm py-2">
                     Redigera

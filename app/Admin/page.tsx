@@ -71,9 +71,12 @@ function AddBookingPanel({
         date: form.date,
         time: form.time,
         numberOfGuests: form.numberOfGuests,
-        name: form.name,
-        email: form.email,
-        phone: form.phone,
+        customer: {
+          name: form.name,
+          lastname: "-",
+          email: form.email,
+          phone: form.phone,
+        },
       };
       await BookingService.createBooking(data);
       onAdd();
